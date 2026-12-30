@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6vzEwggThcbdOf+/yDYgAQx81oo6sBKHVSCiHShSqrI='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 線每日對照室｜量價整合版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#122d3c;font:15px/1.6 "Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#112f40;color:white}main,header>div{max-width:1350px;margin:auto;padding:18px 3%}.row,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:.06em}h2{font-size:19px}h3{font-size:16px}small,.sub{font-size:13px;color:#526c7c}header small{color:#a3d7d7}button,select,.file{font:inherit;font-weight:600;font-size:14px;background:white;border:1px solid #ccd8dd;padding:7px 12px;color:inherit;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover,.file:hover{border-color:#068780;background:#edf9f7;color:#0b5256}button:disabled{opacity:.4;cursor:default}.file{display:inline-block;color:#082f38;background:#87e3d5;border:none}header button{background:#234556;border-color:#496674}a{color:#086d79}article,details{background:#fff;border:1px solid #dae3e8;border-radius:13px;padding:18px;min-width:0}section,details,footer{margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(310px,1fr);gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair>div{min-width:0}#tags{background:#e5eeef;padding:10px 14px;border-radius:9px}.tag{display:inline-block;background:#dcf3ed;color:#06665f;font-size:13px;font-weight:700;border-radius:5px;padding:3px 9px}.warning{background:#ffefd9;color:#944a0a}#phase{font-size:24px;margin:6px 0}#reason{padding:12px;background:#edf6f5;border-radius:8px;color:#125352;margin:12px 0}.item{padding:10px 0;border-top:1px solid #e3ebef}.item b{font-size:15px}.item p{font-size:14px;color:#426071;margin-top:2px}.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0 10px}.nums b{display:block;font-size:21px}.nums div+div{padding-left:13px;border-left:1px solid #dee7eb}svg{display:block;width:100%;font:12px system-ui;overflow:visible}input[type=range]{flex:1;min-width:80px}input{accent-color:#087c77}.key{color:#687c87;font-size:13px}.key label{cursor:pointer}.line{color:#1370c2}.band{color:#a9630e}.vwap{color:#7548bf}.up{color:#c53746}.down{color:#058275}#readout{min-height:24px}.active{background:#123e50;color:white}#guide{padding:12px 0}.pair h3{border-left:4px solid #0f8e87;padding-left:10px}.pair>div+div h3{border-color:#da8a35}.guide{background:#f4f7fa;border-radius:8px;padding:12px;margin-top:12px}summary{font-weight:bold;cursor:pointer}details p,details ul{margin:10px 0}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:7px;text-align:left;border-bottom:1px solid #e1e8eb}footer{padding:0 3px 20px}#notice{color:#a34a15}button:focus-visible,label:focus-within{outline:3px solid #009e95}.file input{position:absolute;opacity:0;width:1px}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.nums b{font-size:18px}}@media(max-width:630px){.pair{grid-template-columns:1fr}article,details{padding:12px}header>div,main{padding:12px 3%}.nums{grid-template-columns:1fr 1fr;gap:7px}.nums div:nth-child(odd){border:0;padding:0}.row{gap:7px}button,select{font-size:13px;padding:6px 8px}h1{font-size:20px}.key{font-size:12px}#phase{font-size:21px}input[type=range]{order:6;flex-basis:100%}} 
+body{font-size:1rem}.key,small,.sub,button,select,.file{font-size:.875rem}select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#25465b 50%),linear-gradient(135deg,#25465b 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+@media(max-width:500px){#choose{order:-1;width:100%}.key{font-size:13px}}
+</style>
+<header><div><div><h1>K 線每日對照室</h1><small>量價整合版　／　CSV 僅在本機處理，重新整理即清除</small></div><div class="row"><button id="reset">回到範例</button><label class="file">匯入日線 CSV<input type="file" multiple accept=".csv,.txt" id="files"></label></div></div></header>
+<main>
+<div id="tags" class="row spread"><div class="row"><span class="tag" id="source"></span><select aria-label="練習情境" id="scene"><option>假跌破後回穩</option><option>反彈後再破底</option><option>高檔爆量回落</option></select><strong id="stamp"></strong></div><a href="#help" id="helpLink">匯入說明與計算方式</a></div>
+<div role="alert" id="notice"></div>
+<section class="grid"><article><div class="row spread"><h2>價格與成交量</h2><div class="row key"><label class="line"><input type="checkbox" checked id="m60">60 日線</label><label><input type="checkbox" id="m20">20 日線</label><label class="band"><input type="checkbox" checked id="box">前 20 日區間</label><label class="vwap"><input type="checkbox" id="av">錨定 VWAP</label></div></div>
+<div class="nums" id="numbers"></div><div class="sub" id="readout"></div><div id="chart"></div>
+<div class="row spread key"><span><b class="up">■ 紅漲</b>　<b class="down">■ 綠跌</b>　依開收判色</span><span>點選 K 棒回放當日判讀</span></div>
+<div class="row" style="margin-top:12px"><button id="prev">前一日</button><input id="time" type="range" min="1" aria-label="回放至第幾筆"><button id="next">後一日</button><button id="end">最新一筆</button><small id="count"></small></div>
+</article>
+<article><div class="row spread"><h2>收盤判讀</h2><span id="trend" class="tag"></span></div><div aria-live="polite"><h2 id="phase"></h2><div id="reason"></div></div><div id="checks"></div></article></section>
+<section><article><div class="row spread"><h2>形態對照　<small>42 種形態 · 84 組模擬</small></h2><div class="row"><button id="left" aria-label="上一種">上一種</button><select id="choose" aria-label="形態"></select><button id="right" aria-label="下一種">下一種</button></div></div>
+<div id="matches" class="row" style="margin:12px 0"></div><div class="sub">外觀比對只看近 40 根收盤，忽略成交量、影線與漲跌幅。相關係數 r 不是勝率。切換範例不會改動主圖。</div>
+<div id="guide"></div><div class="pair"><div><h3 id="good"></h3><div id="goodplot"></div></div><div><h3 id="bad"></h3><div id="badplot"></div></div></div>
+<div class="sub">前 40 根完全相同，淺藍區為第 41 至 52 根的兩種後續。兩圖共用價格與成交量刻度，為重新繪製的教學情境。</div>
+<div id="tip" class="guide"></div></article></section>
+<details><summary>量價速查表　／　同樣放量，為什麼判斷不同？</summary>
+<table><thead><tr><th>價格位置</th><th>成交量</th><th>還要看什麼</th></tr></thead><tbody>
+<tr><td>上漲突破</td><td>放大</td><td>回落時能否守住原壓力？</td></tr><tr><td>緩漲</td><td>縮小</td><td>上方供給少或追價不足，注意前高。</td></tr><tr><td>高檔滯漲</td><td>放大</td><td>收在低位後，有沒有再跌破支撐？</td></tr><tr><td>突破後回測</td><td>縮小</td><td>守住原箱頂才支持突破。</td></tr><tr><td>長黑破底</td><td>放大</td><td>收低且未收復，續跌風險仍在。</td></tr><tr><td>緩跌</td><td>縮小</td><td>可能缺乏買盤，縮量本身無法確認底部。</td></tr><tr><td>低檔長下影</td><td>放大</td><td>收回箱底只代表當天拉回，記下最低價。</td></tr><tr><td>再測前低</td><td>縮小</td><td>低點未破後，留意是否收過反彈高點。</td></tr>
+</tbody></table><p>日 K 把一天壓成四個價格，無法分辨先到高點或低點。成交量也無法辨認誰在承接。看見大量成交卻不再下跌，只能提出支撐假設。</p></details>
+<details id="help"><summary>資料匯入、判讀順序與限制</summary>
+<p><b>1　準備同一商品的日線</b>　從<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所</a>下載 CSV，可一次選多月。建議至少 65 個交易日。支援 UTF-8、Big5、民國或西元日期，欄名為日期、開盤價、最高價、最低價、收盤價、成交股數，或 Date, Open, High, Low, Close, Volume。至少 2 筆。<button id="download">下載模擬 CSV</button></p>
+<p>匯入後取代本頁資料，重新整理即清除。請只使用公開行情，勿匯入對帳單、帳號或其他個資。若無代號欄或證交所標題，請自行確認同一商品、同一單位。先檢查分割、除權息與缺漏日。大幅跳空可能是資料口徑改變。日期只代表檔案內的交易日。</p>
+<p><b>2　先看中期趨勢</b>　收盤低於 60 日簡單均線且均線比 5 日前低，列為偏弱。兩者反向為偏強，其餘為混合。以近 5 日與前 5 日的最高、最低價比較短線結構。可先匯入 0050 觀察方向，再分開匯入 00631L 看波動。ETF 成交量只屬該商品。</p>
+<p><b>3　再看位置</b>　橘線採前 20 日最高與最低，不含當天。借用達爾瓦斯箱體的概念，改用每日移動的區間，沒有實作原版固定箱體。事件發生後另記當時邊界，避免把隔日移動的區間當成原防線。</p>
+<p><b>4　檢查量價與後續</b>　沿用先前威科夫指標的量能門檻，當日量除以前 20 日均量，≥ 1.5 倍放量、≤ 0.75 倍縮量。低點碰到或跌破前低、收回其上且收在振幅上方 45% 內，並放量，列為止跌候選。高檔對稱判讀。上下緣同時被穿越時不新建候選。</p>
+<p>每次只追蹤一個候選，追蹤期間不另開新事件。系統會固定其極值、當時箱緣及候選棒另一端。接下來 3 日逐日檢查收盤是否守在原箱緣內側，記錄是否有縮量回測（距原箱緣 0.5 倍候選日 ATR 內且未越過候選極值）。三日守住後，至第 10 日止，若已縮量回測且之後放量收過回測前的反彈高點或回落低點，標為短線突破。失守優先，盤中越過極值後收回會提示。逾期清除。這是簡化測試規則，未包含跨市場投票或完整威科夫階段。</p>
+<p><b>5　最後看風險</b>　ATR 取高低差與高低至昨收距離的最大值，首日採高低差，前 14 日均值起算，後續採 Wilder 平滑。錨定 VWAP 自檔案第一根累積典型價（高、低、收的平均）乘量再除以累積量，與盤中每日重置的 VWAP 不同。</p>
+<p>紫點標出候選極值，紫色虛線為當時箱緣。每次只用回放日及之前資料。形態比對為 Pearson 正相關前三名。所有門檻均為練習假設，未回測。若要驗證避跌效果，請以次日可成交價格、手續費與稅，比較最大回撤、錯過反彈幅度及來回交易次數。日線無法提前避開突發跳空。</p></details>
+<footer class="sub">日線看盤工具　·　無即時報價，無自動下單。<a target="_blank" rel="noopener" href="https://www.yuantaetfs.com/product/detail/00631L/Basic_information">00631L</a> 以臺灣 50 單日正向兩倍為目標。多日報酬受路徑影響，請留意槓桿風險及自身曝險上限。</footer>
+</main><script>
+document.getElementById("helpLink").onclick=()=>document.getElementById("help").open=true;
+const $=id=>document.getElementById(id),lib=[["01 牛旗","急漲後，沿平行斜線小幅回落。","越過旗面後，回落仍守住突破區。","突破後跌回旗內，接著跌破下緣。","先找急漲的旗桿。回檔時兩條線大致平行，才像牛旗。"],["02 三角旗","急漲或急跌後短暫收斂，圖示為急漲。","急漲後短暫收斂，向上脫離旗面。","突破沒有延續，價格轉而跌破下緣。","本例旗桿向上。若旗桿向下，應先檢查下緣是否失守。"],["03 上升三角","高點大致持平，低點逐步墊高。","收過前高後，回測仍在壓力之上。","突破後收回壓力下方，低點不再墊高。","先找水平的頂邊，再看低點是否墊高。若兩條線都下斜，請對照下降楔形。"],["04 對稱三角","高點降低、低點墊高，兩邊收斂。","上破後守住突破區，接續創高。","短暫越過上緣，隨後跌回並繼續走低。","這裡只測試向上突破。對稱三角也可能向下突破，別預設兩個方向機率各半。"],["05 三重頂","上漲後三次攻頂，皆在相近價位受阻。","跌破兩次回落低點，反抽未站回。","越線後很快站回，三次遇壓仍不足以反轉。","三個相近高點只說明有壓力。兩次回落的低點才是確認三重頂的關鍵。"],["06 下降三角","低點大致持平，高點逐步降低。","收破前低後，反抽仍在支撐之下。","跌破後站回支撐上方，高點不再降低。","下方支撐呈水平，上方賣壓逐步降低。支撐尚未跌破時，下降三角仍在形成。"],["07 雙重底 / W 底","跌勢中兩次探底，第二次未明顯破低。","兩次探底後收過中間高點，回測守穩。","雖一度越過中間高點，隨後又收回。","第二個低點出現時，W 底仍在形成。先找兩個低點中間那次反彈的高點。"],["08 雙重頂 / M 頭","漲勢中兩次攻高，第二次未明顯過高。","兩度遇壓後收破中間低點，反彈受阻。","雖一度跌破中間低點，隨後又收回。","第二個高點出現時，M 頭仍在形成。先找兩個高點中間那次回落的低點。"],["09 頭肩底","中間低點最深，左右兩肩較淺。","右肩之後收上頸線，回測沒有再跌回。","跌回頸線下方，接著連右肩低點也失守。","頭部最低，右肩較淺。頸線畫在兩次反彈高點，不要連接兩肩的低點。"],["10 頭肩頂","中間高點最高，左右兩肩較低。","右肩之後收破頸線，反抽沒有再站回。","站回頸線上方，接著越過右肩高點。","頭部最高，右肩較低。頸線畫在兩次回落低點，不要連接兩肩的高點。"],["11 三重底","下跌後三次探底，低點大致相同。","越過兩次反彈高點，支撐區開始抬高。","越線後很快跌回，三次探底仍不足以反轉。","三個近似低點只說明有支撐。反彈越過前高，才多一項轉強的證據。"],["12 熊旗","急跌後，沿平行斜線小幅反彈。","跌出旗面後，反彈仍受阻於跌破區。","跌破後站回旗內，接著突破上緣。","先找急跌的旗桿。看到上斜整理時，先觀察下緣是否跌破。"],["13 下降楔形","高低點都往下，壓力線下降得較快。","收過下降壓力線，回檔形成較高低點。","收回突破區下方，續跌並創新低。","下降楔形的兩條線往下收斂。方向偏多的判讀要等上緣突破。"],["14 上升楔形","高低點都往上，支撐線上升得較快。","收破上升支撐線，反彈形成較低高點。","收回跌破區上方，續漲並創新高。","上升楔形的兩條線往上收斂。方向偏空的判讀要等下緣跌破。"],["15 杯柄","漲後走出圓弧，再於杯口附近小幅回落。","柄部整理結束，收過杯口並站穩。","突破後跌回杯內，接著失守柄部低點。","先看杯底是否圓滑，再看柄部回檔是否較淺。量測時採用杯深。"],["16 倒杯柄","跌後走出倒弧，再於杯口附近小幅反彈。","柄部反彈結束，收破杯口並續跌。","跌破後回到杯內，接著越過柄部高點。","先看倒杯頂是否圓滑，再看柄部反彈是否較淺。量測時採用倒杯深度。"],["17 等幅上漲","先上漲、再回檔，接著出現第二段上漲。","回檔後再過前高，第二段漲勢延續。","衝高後回落，最終跌破中段低點。","將第一段漲幅加到回檔低點。第二段未必走完，先確認前高是否突破。"],["18 等幅下跌","先下跌、再反彈，接著出現第二段下跌。","反彈後再破前低，第二段跌勢延續。","下探後回升，最終越過中段高點。","從反彈高點扣掉第一段跌幅。第二段未必走完，先確認前低是否跌破。"],["19 圓弧底 / 碟形底","跌勢逐漸趨緩，低檔盤整後緩慢回升。","底部逐步墊高，越過左側高點。","越過左側高點後，漲勢無法延續。","圓弧底需要時間形成。和杯柄相比，右側不要求有一段明顯的柄部回檔。"],["20 圓弧頂 / 碟形頂","漲勢逐漸趨緩，高檔盤整後緩慢回落。","頂部逐步走低，跌破左側低點。","跌破左側低點後，跌勢無法延續。","圓弧頂需要時間形成。和倒杯柄相比，右側不要求有一段明顯的柄部反彈。"],["21 V 形反轉","急跌後快速回升，底部停留很短。","急彈後收復前高，回測仍守穩。","一度收復前高，隨後再度轉弱。","本例檢查是否收復急跌前高點。V 形沒有固定頸線，右圖只否定這次突破。"],["22 倒 V 形反轉","急漲後快速回落，頂部停留很短。","急落後失守前低，反抽也站不回。","一度跌破前低，隨後再度轉強。","本例檢查是否跌破急漲前低點。倒 V 形沒有固定頸線，右圖只否定這次跌破。"],["23 鑽石底 / 菱形底","下跌後振幅先放大，再收斂成菱形。","收過右上緣，隨後突破前波壓力。","越線後反向走低，向上突破失效。","先擴張、再收斂。右半段才是判斷突破的區域，不能單憑低檔菱形看漲。"],["24 鑽石頂 / 菱形頂","上漲後振幅先放大，再收斂成菱形。","收破右下緣，隨後跌破前波支撐。","越線後反向走高，向下跌破失效。","先擴張、再收斂。右半段才是判斷跌破的區域，不能單憑高檔菱形看跌。"],["25 箱形 / 矩形","高低點各自接近同一水平，價格來回。","收過箱頂，回測後再創新高。","一度越過箱頂，隨即跌回原區間。","本頁測試向上突破。若向下跌破箱底，可反向觀察原支撐是否變成壓力。"],["26 喇叭形 / 擴張形","高點愈來愈高，低點愈來愈低。","突破擴張上緣後，漲勢持續。","越過上緣後反向回落，再度進入區間。","新高與新低交替出現。這裡測試上破情境，單看價格創高仍不足以判斷。"],["27 上升通道","高低點同步墊高，兩條邊線大致平行。","下緣守住後再創高，維持上升結構。","續漲失敗，價格跌出下緣並持續走低。","看低點有沒有延續墊高。本例用前高觀察續漲，通道下緣失守才是更強警訊。"],["28 下降通道","高低點同步降低，兩條邊線大致平行。","上緣遇壓後再破低，維持下降結構。","續跌失敗，價格升破上緣並持續走高。","看高點有沒有持續降低。本例用前低觀察續跌，通道上緣失守才是更強警訊。"],["29 上升擴張楔形","高低點都上移，上緣升得更快。","越過擴張上緣，後續維持強勢。","一度創高，隨後跌回並失守下緣。","兩條線都上升，間距愈來愈大。本例檢查上破，並不排除直接下破。"],["30 下降擴張楔形","高低點都下移，下緣降得更快。","跌破擴張下緣，後續維持弱勢。","一度創低，隨後站回並越過上緣。","兩條線都下降，間距愈來愈大。本例檢查下破，並不排除直接上破。"],["31 突破後回測","向上突破後，價格回到原壓力附近。","原壓力轉為支撐，再越過突破後高點。","再攻失敗，連原本的突破位置也失守。","先看下方原壓力是否守住，再看上方新高能否突破。回測不一定會發生。"],["32 跌破後反抽","向下跌破後，價格反彈到原支撐附近。","原支撐轉為壓力，再跌破反抽前低點。","再跌失敗，連原本的跌破位置也站回。","先看上方原支撐是否形成壓力，再看下方新低能否跌破。反抽不一定會發生。"],["33 假跌破 / 空頭陷阱","短暫跌破支撐，隨即收回區間內。","跌破後收復支撐，回測守住再越前高。","收復只是暫時，隨後又跌破先前低點。","先看價格如何收復區間，再看回測。本例用收復後的反彈高點確認轉強。"],["34 假突破 / 多頭陷阱","短暫突破壓力，隨即收回區間內。","越過壓力後跌回，反彈受阻再破前低。","跌回只是暫時，隨後又突破先前高點。","先看價格如何跌回區間，再看反抽。本例用跌回後的回落低點確認轉弱。"],["35 島狀底","先跳空下跌，低檔一段價格被孤立。","第二次跳空越過孤島，缺口沒有回補。","跳空後回補第二個缺口，跌回孤島區。","兩個方向相反的缺口要有重疊的價格區間，才會把中間的低檔 K 棒隔開。"],["36 島狀頂","先跳空上漲，高檔一段價格被孤立。","第二次跳空跌離孤島，缺口沒有回補。","跳空後回補第二個缺口，漲回孤島區。","兩個方向相反的缺口要有重疊的價格區間，才會把中間的高檔 K 棒隔開。"],["37 普通缺口","區間內跳空，沒有跨越主要支撐或壓力。","缺口出現在箱內，後續仍在區間震盪。","後續收過箱頂並延續，箱內盤整結束。","本頁測試盤整是否延續。後來突破不會改變原缺口出現在箱內的事實。"],["38 突破缺口","跳空越過整理區邊界，圖示向上突破。","跳空越過箱頂，回測時沒有跌回箱內。","缺口回補後，再度收回原箱形內。","先看缺口是否跨越箱頂。若只在箱內跳空，請對照普通缺口。"],["39 持續缺口 / 逃逸缺口","趨勢已經形成，途中再出現同向跳空。","上漲途中跳空，接著越過跳空後高點。","跌回缺口下方，原先續漲的判斷失效。","持續與竭盡缺口在發生當天可能很像。請把本頁與下一頁放在一起比較。"],["40 竭盡缺口 / 消耗缺口","上漲末段跳空，觀察能否延續。","跳空後未續漲，回補缺口並跌破支撐。","短暫回落後再創新高，反轉未成立。","本頁檢查上漲末段是否轉弱。跳空時放量不能單獨證明行情已經見頂。"],["41 加速反轉底","緩跌後加速下挫，隨後快速回升。","急跌反彈後，收過最初的緩跌趨勢線。","反彈越線後又跌回，反轉沒有延續。","觀察加速下跌前的原始斜率。只突破最陡的下降線，還不能確認大方向轉強。"],["42 加速反轉頂","緩漲後加速拉升，隨後快速回落。","急漲回落後，收破最初的緩漲趨勢線。","回落破線後又站回，反轉沒有延續。","觀察加速上漲前的原始斜率。只跌破最陡的上升線，還不能確認大方向轉弱。"]];
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length,max=(a,k='h')=>Math.max(...a.map(r=>r[k])),min=(a,k='l')=>Math.min(...a.map(r=>r[k])),f=n=>Number.isFinite(n)?n.toFixed(2):'—',pad=n=>String(n).padStart(2,'0')
+const shapes={
+1:[-8,-7,-6,-3,2,4,1,3,0,2,-1,1,-1.6,0],2:[-9,-8,-7,-4,1,4,-2,3,-1.5,2,-1,.9,-.5,0],3:[-5,0,-4,0,-3,0,-2,0,-1,0],4:[-5,5,-4,4,-3,3,-2,2,-1,0],
+6:[6,0,5,0,4,0,3,0,1.4,0],7:[5,3,1,-2,-4,-2,0,-2,-3.8,-2,0],9:[5,1,-3,0,-6,0,-3,0],11:[5,1,-4,0,-4,0,-4,0],13:[6,1,4,0,2,-1,1,-1.6,0],
+15:[-5,-2,0,-1,-2.6,-3.6,-4,-3.6,-2.5,-1,0,-.6,-1.4,-1,0],17:[-7,-6,-4,-2,0,-1,-2,-3,-2,-1,0],19:[0,-1.7,-3.1,-4.1,-4.7,-5,-4.8,-4.2,-3.4,-2,-.3],21:[-1,0,-.2,-.1,-2,-4,-7,-4,-2,0],
+23:[5,3,1,-1,1.5,-2,3,-4,2,-2,1,-1,0],25:[-2,0,-4,0,-4,0,-4,0],26:[-3,-2,-4,-1,-5,0,-6,1,-7,2],27:[-7,-4,-6,-2,-4,0,-2,1,-1],29:[-6,-5,-5.6,-4,-5,-2,-4,0,-3,2],
+31:[-4,0,-4,0,-4,0,-2,1,3,2,1,.4],33:[2,0,3,0,3,0,2,0,-2,1,1.8,.3],35:[4,3,2,1,1,1,1,-3,-4,-3,-4,-3],37:[0,-4,0,-4,0,-4,0,-4,-3,-1,-2],38:[-3,0,-4,0,-4,0,-4,0,-4,-2,-1],39:[-8,-7,-6,-5,-6,-4,-3,-4,-2,-1,0],40:[-7,-6,-5,-4,-4,-2,-1,0,3,3.5,3],41:[3,2.5,2,1.5,1,.5,-1,-3,-6,-3,0]}
+function example(n,fail){
+let base=({5:11,8:7,10:9,12:1,14:13,16:15,18:17,20:19,22:21,24:23,28:27,30:29,32:31,34:33,36:35,42:41})[n]||n,a=shapes[base],s=n===base?1:-1,vals=[]
+for(let i=0;i<40;i++){let t=i*(a.length-1)/39,j=Math.floor(t),v=a[j]+((a[j+1]??a[j])-a[j])*(t-j)
+if([35,37,40].includes(base)&&Math.abs(a[j+1]-a[j])>=2&&j>=({35:6,37:8,40:7})[base])v=a[j+(t-j>.5?1:0)]
+vals.push(v+.07*Math.sin(2*i))}
+let q=({1:1,2:1,4:1,23:1,26:3,27:1.5,29:3,31:3.3,33:2,35:1,38:1,39:2})[base]||0
+let tail=fail?[1,1.4,.5,-.8,-2,-1,-2,-4,-5,-7,-8,-10]:[1,1.8,1.3,.7,.4,.9,1.7,2.5,2.3,3,3.6,4.3]
+if(base===33){q=0;tail=fail?[1,.6,.2,-.4,-1,-.5,-1,-2,-2.2,-2.8,-3.2,-4]:[.8,1.5,1.2,2,2.5,3.5,3.8,3.5,4,4.4,4.6,5]}
+if(base===31){q=0;tail=fail?[1,2,1.5,1,.4,-.3,-1,-2,-1.4,-2,-3,-4]:[1,2,2.4,2.2,3.1,3.8,3.5,4,5,4.5,5,6]}
+if(base===27){q=0;tail=fail?[-.5,0,.3,-.2,-1,-2,-3,-2.8,-4,-5,-6,-7]:[-.3,.5,1.3,2,1.6,1.1,.8,1.5,2,2.5,3,3.8]}
+if(base===37)tail=fail?[0,1,2,1,1.4,2,3,3.5,3,3.6,4,5]:[-1,-2,-3,-4,-3,-1,0,-2,-4,-2,-1,-2]
+if(base===40)tail=fail?[2.5,2,2.6,3,3.7,4.1,4.6,5,5.2,5.8,6,6.8]:[2.5,1,.2,-1,-2,-1,-2,-3,-3,-4,-4.5,-5]
+return vals.concat(tail.map(x=>q+x)).map((x,i,arr)=>{let c=25+s*x*.2,o=i?25+s*arr[i-1]*.2:c-.05
+if((i===40&&[35,38,39].includes(base))||(i<40&&[35,37,40].includes(base)&&Math.abs(o-c)>.35&&i>22))o=c-s*.08
+return {o,c,h:Math.max(o,c)+.044,l:Math.min(o,c)-.044,v:80+20*Math.cos(i*2)+(i===40?100:0)}})}
+const samples=lib.map((_,i)=>[example(i+1,false),example(i+1,true)])
+function demo(k){
+let rows=[],date=new Date('2025-01-01T00:00:00Z')
+for(let i=0;i<80;i++){
+let c=i<57?31-i*.087+.5*Math.sin(i*.46):24.8+.64*Math.sin((i-57)*.8)
+let o=rows.at(-1)?.c??31.1
+rows.push({o,c,h:Math.max(o,c)+.14,l:Math.min(o,c)-.14,v:100+15*Math.cos(i*.63)})}
+rows.push(...[[24.34,24.6,23.34,24.42,230],[24.45,24.86,24.21,24.68,100],[24.65,24.71,24.02,24.25,62],[24.27,24.83,24.22,24.78,106],...(k===1?[[24.7,24.8,23.04,23.2,195],[23.18,23.32,22.7,22.85,150],[22.88,23,22.22,22.33,180]]:[[24.8,25.6,24.76,25.45,200],[25.4,26.21,25.27,26.1,175],[26.12,26.28,25.64,25.94,110]])].map(([o,h,l,c,v])=>({o,h,l,c,v})))
+return rows.map(r=>{while([0,6].includes(date.getUTCDay()))date.setUTCDate(date.getUTCDate()+1)
+let d=date.toISOString().slice(0,10);date.setUTCDate(date.getUTCDate()+1)
+let {o,h,l,c,v}=r;if(k===2)[o,h,l,c]=[50-o,50-l,50-h,50-c]
+return {d,o:+f(o),h:+f(h),l:+f(l),c:+f(c),v:Math.round(v)*10000}})}
+function calc(data){
+let tr=[],pv=0,vol=0,atr=null,watch=null
+return data.map((r,i)=>{
+let {o,h,l,c,v}=r,p=data[i-1],prior=data.slice(Math.max(0,i-20),i),hi=i>=20?max(prior):null,lo=i>=20?min(prior):null,rv=i>=20&&prior.every(t=>t.v>0)&&v>0?v/avg(prior.map(t=>t.v)):null
+let ma=n=>i+1>=n?avg(data.slice(i+1-n,i+1).map(t=>t.c)):null
+tr.push(Math.max(h-l,Math.abs(h-(p?.c??c)),Math.abs(l-(p?.c??c))))
+if(i===13)atr=avg(tr);else if(i>13)atr=(atr*13+tr[i])/14
+pv+=v*(h+l+c)/3;vol+=v
+let loud=rv>=1.5,quiet=rv!=null&&rv<=.75,both=lo!=null&&l<lo&&h>hi,side=!loud||both||h===l?0:l<=lo&&c>lo&&(c-l)/(h-l)>=.55?1:h>=hi&&c<hi&&(c-l)/(h-l)<=.45?-1:0
+let lost=null
+if(watch&&i-watch.start>10)watch=null
+if(watch){
+let w=watch,up=w.side===1
+if(up?c<=w.line:c>=w.line){lost=w;watch=null}
+else{
+if(!w.test&&quiet&&(up?l>=w.ext&&l<=w.line+.5*w.atr:h<=w.ext&&h>=w.line-.5*w.atr))w.test=i
+if(!w.test)w.target=up?Math.max(h,w.target):Math.min(l,w.target)
+if(i-w.start>=3&&w.test&&i>w.test&&loud&&(up?c>w.target:c<w.target))w.breakout=i
+if(w.breakout&&(up?c<=w.target:c>=w.target)){w.breakout=null;w.reversed=true}
+}}
+if(!watch&&!lost&&side)watch={side,start:i,line:side>0?lo:hi,ext:side>0?l:h,target:side>0?h:l,atr}
+return {...r,hi,lo,rv,atr,loud,quiet,both,m20:ma(20),m60:ma(60),av:vol?pv/vol:null,w:watch?{...watch}:null,lost}
+})}
+let data,idx,sim=true,asset='',pick=32
+function corr(a,b){let x=avg(a),y=avg(b),xy=0,xx=0,yy=0;a.forEach((v,i)=>{let p=v-x,q=b[i]-y;xy+=p*q;xx+=p*p;yy+=q*q});return xx&&yy?Math.min(1,xy/Math.sqrt(xx*yy)):0}
+function analyze(a){
+let r=a.at(-1),i=a.length-1,{c,h,l,hi,lo,w,lost,rv,m60,atr,loud,quiet}=r,old=a.at(-6)?.m60
+let weak=old!=null&&c<m60&&m60<old,strong=old!=null&&c>m60&&m60>old
+$('trend').textContent=old==null?'趨勢需 65 日':weak?'中期偏弱':strong?'中期偏強':'中期混合'
+$('trend').className='tag'+(weak?' warning':'')
+let x=a.slice(-5),y=a.slice(-10,-5),structure=i<9?'不足 10 日':max(x)<max(y)&&min(x)<min(y)?'高低點下移':max(x)>max(y)&&min(x)>min(y)?'高低點墊高':'高低點分歧或持平'
+let loc=lo==null?'需 21 筆':r.both?'同日穿越兩端':c<lo?'收破箱底':c>hi?'收過箱頂':l<lo&&c>lo?'跌破後收回':h>hi&&c<hi?'衝高後收回':'收在區間內'
+let title=lo==null?'資料累積中':c<lo?'破底警戒':c>hi?'收盤突破':'區間觀察',why=lo==null?'累積 21 筆後可判讀箱體及量能。':c<lo?'跌勢可能延續，後續先看能否收復 '+f(lo)+'。':c>hi?'留意回測 '+f(hi)+' 時能否守住。':'單日波動不足以判定轉折。先看收盤能否脫離區間。'
+if(r.both&&!w){title='雙向震盪';why='同日穿越兩端，日線看不出先後順序。'}
+if(lost){title=lost.side>0?'止跌失效｜續跌警戒':'遇壓假設失效';why='收盤未守住原箱'+(lost.side>0?'底 ':'頂 ')+f(lost.line)+'。原候選極值為 '+f(lost.ext)+'，停止沿用先前判讀。'}
+if(w){
+let u=w.side>0,age=i-w.start,e=u?'底':'頂'
+title=w.breakout?(u?'短線轉強':'短線轉弱'):age>=3?(w.test?(u?'初步止穩':'反彈受阻'):'站穩 3 日，待回測'):age?(w.test?'縮量回測中':'等待後續確認'):(u?'止跌候選':'高檔遇壓候選')
+why='第 '+(w.start+1)+' 根放量，原箱'+e+' '+f(w.line)+'。其後已守 '+age+' 日，'+(w.test?'第 '+(w.test+1)+' 根縮量回測。':'尚缺縮量回測。')+'<br>'+(w.breakout?'已放量收'+(u?'過':'破')+f(w.target)+'，留意是否又收回。':(age<3?'先看能否守滿 3 日。':'')+(w.test?'再看放量收'+(u?'過':'破')+' '+f(w.target)+'。':''))+'<br><b>失效</b>　收盤 '+(u?'≤':'≥')+' '+f(w.line)+'。候選'+(u?'低':'高')+'點 '+f(w.ext)+'。'
+if(w.reversed&&!w.breakout){title='突破未延續';why+=' <br>已退回突破位置內，重新觀察。'}
+if(u?l<w.ext:h>w.ext)why+='<br>盤中曾越過候選極值，收盤已回到防線內。'
+}
+$('phase').textContent=title;$('reason').innerHTML=why
+$('checks').innerHTML=[['趨勢',structure,'60 日線 '+f(m60)+'　'+(weak?'仍向下，反彈須保留戒心。':strong?'走升，仍要檢查支撐。':'比較 5 日前 '+f(old))],['箱體',loc,'下緣 '+f(lo)+'　／　上緣 '+f(hi)],['量能',rv==null?'缺資料':loud?'放量':quiet?'縮量':'一般','相對前 20 日均量 '+f(rv)+' 倍。'+(loud?'成交活躍，方向看收盤。':quiet?'量縮仍可能破底。':'')],['波動','ATR 14　'+f(atr),atr?'約為收盤的 '+f(100*atr/c)+'%。ATR 不判斷漲跌方向。':'至少需要 14 日。']].map(([n,t,b])=>'<div class="item"><div class="row spread"><small>'+n+'</small><b>'+t+'</b></div><p>'+b+'</p></div>').join('')
+}
+function plot(id,rows,all=null){
+let el=$(id),W=Math.max(240,el.clientWidth),main=!all,H=main?335:226,R=W-55,B=H-81,vw=main?Math.min(rows.length,W<500?44:84):52,a=rows.slice(-vw),dx=(R-3)/vw,x=i=>4+dx*(i+.5),price=all||a
+let keys=main?['m20','m60','av','box'].filter(k=>$(k).checked).flatMap(k=>k==='box'?['hi','lo']:k):[],levels=a.flatMap(r=>keys.map(k=>r[k])).filter(Number.isFinite),top=Math.max(max(price),...levels),bottom=Math.min(min(price),...levels),span=top-bottom||Math.max(.01,top*.01),y=n=>14+(top-n)/span*(B-19),vmax=max(price,'v')||1
+let s='<svg role="img" aria-label="K 棒及下方成交量" viewBox="0 0 '+W+' '+H+'">',line=(x1,y1,x2,y2,col,sty='')=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" stroke="'+col+'" '+sty+'/>',txt=(xx,yy,t)=>'<text fill="#587281" x="'+xx+'" y="'+yy+'">'+t+'</text>'
+if(!main)s+='<rect x="'+(4+dx*40)+'" y="3" width="'+(12*dx)+'" height="'+(H-24)+'" fill="#e6f4ff"/>'
+for(let j=0;j<=4;j++){let t=top-j*span/4;s+=line(3,y(t),R,y(t),'#e1e9ed')+txt(R+4,y(t)+4,f(t))}
+s+=line(3,B+12,R,B+12,'#dce6ec')+txt(R+4,H-29,'量')
+for(let k of keys){
+let pts=a.map((r,i)=>Number.isFinite(r[k])?x(i)+','+y(r[k]):'').join(' ')
+if(pts.trim())s+='<polyline fill="none" stroke="'+({m20:'#708795',m60:'#237ccc',av:'#8146bb'}[k]||'#cd8621')+'" stroke-width="1.6" '+(['hi','lo'].includes(k)?'stroke-dasharray="5 4"':'')+' points="'+pts+'"/>'
+}
+a.forEach((r,i)=>{
+let col=r.c>r.o?'#dc4753':r.c<r.o?'#04917c':'#778895',w=Math.max(1,dx*.64),v=r.v/vmax*42
+s+=line(x(i),y(r.h),x(i),y(r.l),col)+'<rect x="'+(x(i)-w/2)+'" width="'+w+'" y="'+Math.min(y(r.o),y(r.c))+'" height="'+Math.max(1,Math.abs(y(r.o)-y(r.c)))+'" fill="'+col+'"/><rect x="'+(x(i)-w/2)+'" width="'+w+'" y="'+(H-20-v)+'" height="'+v+'" opacity=".62" fill="'+col+'"/>'
+if(i%Math.ceil(65/dx)===0&&x(i)<R-25)s+=txt(Math.max(0,x(i)-13),H-3,main&&!sim?r.d.slice(5):rows.length-vw+i+1)
+})
+if(main&&a.at(-1).w){let w=a.at(-1).w,j=w.start-rows.length+vw;s+=line(x(j),y(w.line),R,y(w.line),'#923fa7','stroke-width="2" stroke-dasharray="3 3"')+'<circle cx="'+x(j)+'" cy="'+y(w.ext)+'" r="4" fill="#923fa7"/>'}
+el.innerHTML=s+'</svg>'
+if(main){
+function info(r,j){$('readout').textContent=(sim?'第 '+j+' 根':r.d)+'　開 '+f(r.o)+'　高 '+f(r.h)+'　低 '+f(r.l)+'　收 '+f(r.c)+'　量 '+r.v.toLocaleString()+($('av').checked?'　VWAP '+f(r.av):'')+(r.w?'　紫線為原箱緣':'')}
+let index=e=>Math.max(0,Math.min(vw-1,Math.floor((e.clientX-el.getBoundingClientRect().left-4)/dx)))
+el.onpointermove=e=>{let j=index(e);info(a[j],rows.length-vw+j+1)}
+el.onpointerleave=()=>info(a.at(-1),rows.length)
+el.onclick=e=>go(rows.length-vw+index(e));el.onpointerleave()
+}}
+function gallery(){
+$('choose').value=pick
+let [name,what,yes,no,key]=lib[pick]
+$('guide').innerHTML='<b>'+name+'</b>　'+what
+$('good').textContent='成立　'+yes;$('bad').textContent='失效　'+no
+$('tip').textContent='判讀重點　'+key
+let [a,b]=samples[pick];plot('goodplot',a,a.concat(b));plot('badplot',b,a.concat(b))
+}
+function go(i){
+idx=Math.max(0,Math.min(data.length-1,i));let a=data.slice(0,idx+1),r=a.at(-1),p=a.at(-2),pct=p?100*(r.c/p.c-1):NaN
+$('source').textContent=sim?'模擬日線':'CSV · '+asset;$('scene').hidden=!sim;$('stamp').textContent=sim?'第 '+(idx+1)+' 根':r.d
+$('time').value=idx;$('prev').disabled=idx===0;$('next').disabled=$('end').disabled=idx===data.length-1;$('count').textContent=(idx+1)+' / '+data.length
+$('numbers').innerHTML=[['收盤',f(r.c)],['單日漲跌',p?(pct>0?'+':'')+f(pct)+'%':'—'],['20 日均價',f(r.m20)],['相對量',f(r.rv)+(r.rv?' 倍':'')]].map(([x,y],j)=>'<div><small>'+x+'</small><b class="'+(j===1&&pct?(pct>0?'up':'down'):'')+'">'+y+'</b></div>').join('')
+plot('chart',a);analyze(a)
+let m=$('matches');m.textContent=idx<39?'外觀比對需要 40 筆資料':'相近範例'
+if(idx>=39){
+let res=samples.map(([b],i)=>[i,corr(a.slice(-40).map(t=>t.c),b.slice(0,40).map(t=>t.c))]).filter(z=>z[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3)
+if(!res.length)m.textContent='沒有可用的正相關範例'
+for(let [j,z] of res){let b=document.createElement('button');b.textContent=lib[j][0]+'　r '+f(z);b.onclick=()=>{pick=j;gallery()};m.append(b)}
+}gallery()
+}
+function setData(a,label='',pos=a.length-1){data=calc(a);asset=label;sim=!label;$('time').max=data.length-1;$('time').min=0;$('notice').textContent='';go(pos)}
+function reset(){let k=$('scene').selectedIndex;pick=k===2?33:32;setData(demo(k),'',83)}
+$('scene').onchange=$('reset').onclick=reset
+$('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);$('end').onclick=()=>go(data.length-1);$('time').oninput=e=>go(+e.target.value)
+for(let k of ['av','box','m20','m60'])$(k).onchange=()=>go(idx)
+lib.forEach(([name],i)=>$('choose').add(new Option(name,i)))
+$('choose').onchange=e=>{pick=+e.target.value;gallery()}
+$('left').onclick=()=>{pick=(pick+41)%42;gallery()};$('right').onclick=()=>{pick=(pick+1)%42;gallery()}
+window.onresize=()=>go(idx)
+
+function csv(s){
+let parts=[],b='',quoted=false
+for(let j=0;j<s.length;j++){let ch=s[j];if(ch==='"'){if(quoted&&s[j+1]==='"'){b+='"';j++}else quoted=!quoted}
+else if(!quoted&&(ch===','||ch==='\t')){parts.push(b.trim());b=''}else b+=ch}
+parts.push(b.trim());return parts
+}
+function parse(s){
+let lines=s.replace(/^\uFEFF/,'').split(/\r?\n/),a=[],keys,ids=new Set(),title=''
+for(let [j,t] of lines.entries()){
+if(!t.trim())continue
+let cols=csv(t),head=cols.map(s=>s.toLowerCase().replace(/\s/g,''))
+if(head.includes('date')||head.includes('日期')){
+keys=[['date','日期'],['open','開盤價','開盤'],['high','最高價','最高'],['low','最低價','最低'],['close','收盤價','收盤'],['volume','成交股數','成交量','成交張數'],['代號','證券代號','股票代號','symbol','ticker']].map(l=>head.findIndex(x=>l.includes(x)))
+if(keys.slice(0,6).includes(-1))throw Error('欄位不齊，請核對開高低收及成交量。')
+continue}
+if(!keys){let z=t.match(/(?:月份?|年)\s*(\d{4,6}[A-Za-z]?)\s/);if(z)title=z[1].toUpperCase();continue}
+let [dt,...rest]=keys.map(k=>(cols[k]||'').replace(/^="(.*)"$/,'$1').trim()),id=rest.pop().toUpperCase()||title
+if(!dt||/^(說明|註|備註|合計|備考)/.test(dt))continue
+let m=dt.match(/^(\d{2,4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/)||dt.match(/^(\d{4})(\d\d)(\d\d)$/)
+if(!m){if(!/^\d+[\/.\-]/.test(dt)&&!rest.filter(Boolean).length)continue;throw Error('第 '+(j+1)+' 列日期格式錯誤。')}
+let year=+m[1]+(m[1].length<4?1911:0),d=year+'-'+pad(+m[2])+'-'+pad(+m[3])
+if(isNaN(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)throw Error('日期無效 '+d)
+let [o,h,l,c,v]=rest.map(x=>x?Number(x.replace(/,/g,'')):NaN)
+if(![o,h,l,c,v].every(Number.isFinite)||l<=0||h<Math.max(o,c)||l>Math.min(o,c)||v<0)throw Error(d+' 的價格或成交量異常。')
+if(id)ids.add(id);a.push({d,o,h,l,c,v})
+}
+if(!a.length)throw Error('找不到日線，請檢查 CSV 標題與內容。')
+return {a,ids}
+}
+$('files').onchange=async e=>{
+let list=[...e.target.files];e.target.value='';if(!list.length)return
+try{
+let ids=new Set(),rows=new Map(),unknown=false
+for(let file of list){let buf=await file.arrayBuffer(),s
+try{s=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{s=new TextDecoder('big5').decode(buf)}
+let r=parse(s);if(!r.ids.size)unknown=true;r.ids.forEach(x=>ids.add(x))
+if(ids.size>1)throw Error('含不同商品代號，請分開載入。')
+for(let row of r.a){if(rows.has(row.d)&&JSON.stringify(row)!==JSON.stringify(rows.get(row.d)))throw Error(row.d+' 重複且數值不一致。');rows.set(row.d,row)}
+}
+let a=[...rows.values()].sort((a,b)=>a.d.localeCompare(b.d))
+if(a.length<2)throw Error('至少需要 2 筆。')
+setData(a,[...ids][0]||'自訂日線')
+$('notice').textContent=[unknown?'有檔案缺少代號，請確認是同一商品。':'',a.some((r,i)=>i&&Math.abs(r.c/a[i-1].c-1)>.22)?'有大幅價格跳動，請先檢查分割或除權息。':'',a.length<65?'滿 65 日才可評估中期趨勢。':''].join(' ')
+}catch(err){$('notice').textContent='匯入失敗，保留原畫面。'+err.message}
+}
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Date,Open,High,Low,Close,Volume\n'+demo($('scene').selectedIndex).map(r=>Object.values(r).join(',')).join('\n')],{type:'text/csv'}));a.download='practice.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+reset()
+</script></html>
