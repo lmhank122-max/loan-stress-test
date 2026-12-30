@@ -3,11 +3,10 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const file=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../etf-monitor/market.json');
-const origin='https://lmhank122-max.github.io';
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const closeReady=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())>='14:00';
 const numeric=x=>Number(String(x).replaceAll(',','')),roc=x=>{const [y,m,d]=x.split('/');return `${+y+1911}-${m}-${d}`;};
-async function get(url,format='json'){let error;for(let i=0;i<3;i++){try{const r=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0',Origin:origin},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);if(url.includes('/STOCK_DAY?'))console.log('TWSE STOCK_DAY browser access: '+(r.headers.get('access-control-allow-origin')||'not advertised'));return await (format==='json'?r.json():r.text());}catch(e){error=e;if(i<2)await new Promise(r=>setTimeout(r,1000));}}throw error;}
+async function get(url,format='json'){let error;for(let i=0;i<3;i++){try{const r=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0'},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);return await (format==='json'?r.json():r.text());}catch(e){error=e;if(i<2)await new Promise(r=>setTimeout(r,1000));}}throw error;}
 // Share the same TWSE response across the original monitor and the K-line view.
 const requests = new Map();
 function stock(month,symbol) {
@@ -53,17 +52,4 @@ try {
 } catch(err) {
  console.error('K-line refresh failed; previous bars retained:',err.message);
  process.exitCode=1;
-}
-
-// Verify whether this official daily snapshot is current and can serve a delayed browser refresh.
-// Diagnostic only: its volume coverage can differ from the monthly file.
-if(closeReady) {
- try {
-  const response=await fetch('https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL',{
-    headers:{Origin:origin,Accept:'application/json'},signal:AbortSignal.timeout(9000)
-  });
-  const json=await response.json();
-  const sample=json.find(r=>r.Code==='00631L');
-  console.log('TWSE daily snapshot browser access: '+(response.headers.get('access-control-allow-origin')||'not advertised')+'; date='+sample?.Date+' close='+sample?.ClosingPrice+' volume='+sample?.TradeVolume);
- } catch {console.log('Daily snapshot availability unknown; keeping validated monthly series.');}
 }
