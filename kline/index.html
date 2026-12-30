@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T44rvz+NNDLPtcaT2DDoLnz5Kq56xo8JpzXw0Zc0VEI='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/lmhank122-max/loan-stress-test/main/etf-monitor/market.json https://lmhank122-max.github.io/loan-stress-test/etf-monitor/market.json; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 線每日對照室｜區間分析與歷史回放</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BpL5ROQjauwUhOivTrgM1c3pBGnOtQbbMMNiz8VVmj8='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/lmhank122-max/loan-stress-test/main/etf-monitor/market.json https://lmhank122-max.github.io/loan-stress-test/etf-monitor/market.json https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 線每日對照室｜區間分析與歷史回放</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#122d3c;font:15px/1.6 "Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#112f40;color:white}main,header>div{max-width:1350px;margin:auto;padding:18px 3%}.row,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:.06em}h2{font-size:19px}h3{font-size:16px}small,.sub{font-size:13px;color:#526c7c}header small{color:#a3d7d7}button,select,.file{font:inherit;font-weight:600;font-size:14px;background:white;border:1px solid #ccd8dd;padding:7px 12px;color:inherit;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover,.file:hover{border-color:#068780;background:#edf9f7;color:#0b5256}button:disabled{opacity:.4;cursor:default}.file{display:inline-block;color:#082f38;background:#87e3d5;border:none}header button{background:#234556;border-color:#496674}a{color:#086d79}article,details{background:#fff;border:1px solid #dae3e8;border-radius:13px;padding:18px;min-width:0}section,details,footer{margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(310px,1fr);gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair>div{min-width:0}#tags{background:#e5eeef;padding:10px 14px;border-radius:9px}.tag{display:inline-block;background:#dcf3ed;color:#06665f;font-size:13px;font-weight:700;border-radius:5px;padding:3px 9px}.warning{background:#ffefd9;color:#944a0a}#phase{font-size:24px;margin:6px 0}#reason{padding:12px;background:#edf6f5;border-radius:8px;color:#125352;margin:12px 0}.item{padding:10px 0;border-top:1px solid #e3ebef}.item b{font-size:15px}.item p{font-size:14px;color:#426071;margin-top:2px}.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0 10px}.nums b{display:block;font-size:21px}.nums div+div{padding-left:13px;border-left:1px solid #dee7eb}svg{display:block;width:100%;font:12px system-ui;overflow:visible}input[type=range]{flex:1;min-width:80px}input{accent-color:#087c77}.key{color:#687c87;font-size:13px}.key label{cursor:pointer}.line{color:#1370c2}.band{color:#a9630e}.vwap{color:#7548bf}.up{color:#c53746}.down{color:#058275}#readout{min-height:24px}.active{background:#123e50;color:white}#guide{padding:12px 0}.pair h3{border-left:4px solid #0f8e87;padding-left:10px}.pair>div+div h3{border-color:#da8a35}.guide{background:#f4f7fa;border-radius:8px;padding:12px;margin-top:12px}summary{font-weight:bold;cursor:pointer}details p,details ul{margin:10px 0}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:7px;text-align:left;border-bottom:1px solid #e1e8eb}footer{padding:0 3px 20px}#notice{color:#a34a15}button:focus-visible,label:focus-within{outline:3px solid #009e95}.file input{position:absolute;opacity:0;width:1px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.nums b{font-size:18px}}@media(max-width:630px){.pair{grid-template-columns:1fr}article,details{padding:12px}header>div,main{padding:12px 3%}.nums{grid-template-columns:1fr 1fr;gap:7px}.nums div:nth-child(odd){border:0;padding:0}.row{gap:7px}button,select{font-size:13px;padding:6px 8px}h1{font-size:20px}.key{font-size:12px}#phase{font-size:21px}input[type=range]{order:6;flex-basis:100%}} 
@@ -70,7 +70,7 @@ body{font-size:1rem}.key,small,.sub,button,select,.file{font-size:.875rem}select
 <p><b>歷史回放</b>　從選取起日逐根播放，點警戒日期也能回到那一天。未來 K 棒、圖形與檢驗結果在回放中隱藏。從日常看盤按「歷史回放」會取至觀察日最近 40 筆。按「區間分析」恢復區間全貌，按「日常看盤」回到最新日線。</p>
 <p><b>區間統計</b>　漲跌以首末收盤計算，最大回撤為區間內每次收盤相對此前最高收盤的最大跌幅，盤中高低另列。日均量用所選資料的單位。區間 VWAP 自起日重算，均線、箱體、ATR、量比與警戒仍使用起日前的歷史。形態樣本少於 20 根時暫停自動比對。</p>
 <p><b>檢驗方法</b>　連續亮燈只算首次，熄滅後再次觸發視為新事件。最大下探取警戒次日起到指定日的最低價相對警戒收盤跌幅，若未跌則為 0%。區間卡片另算首次警戒至觀察日的下探。期末漲跌比較警戒收盤與第 N 日收盤，末欄改用次日開盤為基準。僅納入截至觀察日已走滿 N 日的事件。對照組取同區間、同期限、指標資料充足的非警戒日。樣本可能重疊，未扣交易成本，也沒有模擬出入場。</p>
-<p><b>自動日線</b>　開啟時預設顯示 00631L，按上方代號切換 0050 或 00685L。共用原網站的公開行情排程，台北時間週一至週五 14:20、16:20 預定檢查證交所資料，實際執行可能延後。按「重新讀取」只讀取已發布資料。以畫面上的行情日期為準，非盤中報價。</p>
+<p><b>自動日線</b>　開啟時預設顯示 00631L，按上方代號切換 0050 或 00685L。共用原網站的公開行情排程，台北時間週一至週五 14:20、16:20 預定檢查證交所資料，實際執行可能延後。開啟或按「重新讀取」時會比對兩個 GitHub 來源。若最近交易日資料仍落後，會嘗試直接向證交所取得同月份日線，跨月時會連前月一起核對。台北時間 14:00 前排除當日，週末往前推至週五，休市日可能沿用前次收盤。補讀只更新目前頁面，不會改寫伺服器。日常看盤停在最新一筆且頁面可見時，平日 14:00 至 18:00 若資料落後，約每 10 分鐘重試。以畫面上的行情日期為準，非盤中報價。</p>
 <p>資料來自證交所個股日成交資訊。保留最近 6 個月份，最早自 2026-07-07 起算，避開兩檔正 2 在 2026 年的分割與停牌。未還原除息。更新失敗時會優先保留可用資料；若標示缺漏，請先核對行情。公開日線與本機 CSV 分開，不讀取帳戶或交易紀錄。切換標的會離開回放或 CSV 模式。</p>
 <p><b>續跌警戒</b>　收盤跌破前 20 日低點、原止跌條件失效、連續 3 日收低或中期偏弱且連續 2 日收低，任一符合便提示。近 3 日漲跌幅以當日收盤與 3 個交易日前收盤比較。這些條件是收盤後的檢查規則，尚無避跌成效回測。短線判讀與中期趨勢可能不同。</p>
 <p><b>1　如需手動匯入，請準備同一商品的日線</b>　從<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所</a>下載 CSV，可一次選多月。建議至少 65 個交易日。支援 UTF-8、Big5、民國或西元日期，欄名為日期、開盤價、最高價、最低價、收盤價、成交股數，或 Date, Open, High, Low, Close, Volume。至少 2 筆。<button id="download">下載模擬 CSV</button></p>
@@ -159,19 +159,19 @@ function valid(series){
 }
 function barStatus(){
  const s=book.get(active),latest=s?.rows.at(-1)?.d;
- const now=taipei(Date.now()),day=now.slice(0,10),after=now.slice(-5)>='14:00';
+ const clock=marketClock(),day=clock.day;
  const alerts=[];
  if(offline)alerts.push('無法取得更新，目前顯示上次載入的日線。');
  if(s?.incomplete||s?.failed?.length) alerts.push('部分資料未更新或有缺漏，判讀可能失真。');
  if(s?.rows.length<65)alerts.push('未滿 65 日，暫無中期趨勢。');
- if(latest&&latest<day&&(after||day>taipei(Date.parse(latest)+86400000).slice(0,10)))alerts.push('尚無今日收盤，可能休市或資料尚未更新。');
+ if(latest&&latest<clock.due)alerts.push('日線仍停在 '+latest+'，可能休市或官方資料尚未取得。請稍後重新讀取。');
  if(s?.rows.some((r,i,a)=>i&&Math.abs(r.c/a[i-1].c-1)>.22))alerts.push('出現大幅跳動，請核對分割或除權息。');
- $('feedInfo').textContent=view==='auto'&&s?'證交所日線截至 '+latest+'　｜　排程檢查 '+taipei(Date.parse(s.checkedAt))+'（台北）':'選擇 ETF 可回到公開日線。';
+ $('feedInfo').textContent=view==='auto'&&s?'日線截至 '+latest+'　｜　'+(s.direct?'證交所直接補讀 ':'GitHub 更新檢查 ')+taipei(Date.parse(s.checkedAt))+'（台北）':'選擇 ETF 可回到公開日線。';
  $('health').textContent=view==='auto'?alerts.join(' '):'';
  for(const b of $('symbols').children){
    let id=b.dataset.id,ser=book.get(id);
    b.setAttribute('aria-pressed',String(view==='auto'&&id===active));
-   b.querySelector('span').textContent=ser?ser.rows.length+' 日':'尚未載入';
+   b.querySelector('span').textContent=ser?ser.rows.at(-1).d.slice(5)+'　·　'+ser.rows.length+' 日':'尚未載入';
  }
 }
 function showSymbol(id){
@@ -198,9 +198,93 @@ for(const id of symbols){
  b.innerHTML='<strong>'+id+'</strong> '+names[id]+' <span></span>';
  b.onclick=()=>showSymbol(id);$('symbols').append(b);
 }
-async function refresh(){
+// Fixed public TWSE endpoint. No account, CSV data or page parameters enter the request.
+const stockDay='https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY';
+const parseOfficial=(()=>{
+const number = x => Number(String(x).replaceAll(',',''));
+const ym = d => d.slice(0,7).replace('-','');
+const first = '2026-07-07';
+
+function parseMonth(json, symbol, month, today, closeReady) {
+  if (json?.stat !== 'OK' || !json.title?.split(/\s+/).includes(symbol) ||
+      !Array.isArray(json.fields) || !Array.isArray(json.data)) throw Error('unavailable');
+  const columns = ['日期','開盤價','最高價','最低價','收盤價','成交股數'].map(k=>json.fields.indexOf(k));
+  if (columns.includes(-1)) throw Error('unexpected columns');
+  const rows = [];
+  for (const source of json.data) {
+    const [date,...values] = columns.map(i=>source[i]);
+    const m = /^(\d{3})\/(\d\d)\/(\d\d)$/.exec(date);
+    if (!m) throw Error('invalid ROC date');
+    const d = String(+m[1]+1911)+'-'+m[2]+'-'+m[3];
+    if (ym(d)!==month || new Date(d).toISOString().slice(0,10)!==d) throw Error('wrong month');
+    if (d<first || d>today || (d===today && !closeReady)) continue;
+    const [o,h,l,c,v] = values.map(number);
+    if (![o,h,l,c,v].every(Number.isFinite) || !Number.isSafeInteger(v) || v<=0 ||
+        l<=0 || l>Math.min(o,c) || h<Math.max(o,c) || (rows.length && rows.at(-1).d>=d))
+      throw Error('invalid or duplicate bar');
+    rows.push({d,o,h,l,c,v});
+  }
+  return rows;
+}
+
+
+return parseMonth;
+})();
+function marketClock(ms=Date.now()){
+ const local=taipei(ms),day=local.slice(0,10),hhmm=local.slice(-5);
+ const target=new Date(day+'T00:00:00Z');
+ const weekday=target.getUTCDay()%6!==0;
+ const ready=hhmm>='14:00';
+ if(!ready)target.setUTCDate(target.getUTCDate()-1);
+ while(target.getUTCDay()%6===0)target.setUTCDate(target.getUTCDate()-1);
+ return {day,hhmm,weekday,ready,due:target.toISOString().slice(0,10)};
+}
+let lastRefresh=0;
+async function supplement(id,clock){
+ const base=book.get(id);
+ if(!base||!symbols.includes(id)||base.rows.at(-1).d>=clock.due)return false;
+ const last=base.rows.at(-1).d;
+ const cursor=new Date(last.slice(0,7)+'-01T00:00:00Z');
+ const bars=new Map(base.rows.map(r=>[r.d,r]));
+ // Recheck the tail month too, including a delayed last session at a month boundary.
+ let months=0;
+ while(cursor.toISOString().slice(0,10)<=clock.due){
+   if(++months>2||view!=='auto')return false;
+   const month=cursor.toISOString().slice(0,7).replace('-','');
+   const url=stockDay+'?date='+month+'01&stockNo='+id+'&response=json';
+   const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6500)});
+   if(!r.ok)return false;
+   const batch=parseOfficial(await r.json(),id,month,clock.day,clock.ready);
+   if(!batch.length||batch.at(-1).d>clock.due)return false;
+   const byDay=new Map(batch.map(b=>[b.d,b]));
+   for(const prior of base.rows){
+     if(prior.d.slice(0,7).replace('-','')!==month)continue;
+     if(byDay.get(prior.d)?.c!==prior.c)return false;
+   }
+   for(const b of batch)bars.set(b.d,b);
+   cursor.setUTCMonth(cursor.getUTCMonth()+1);
+ }
+ const rows=Array.from(bars.values()).sort((a,b)=>a.d.localeCompare(b.d));
+ if(rows.at(-1).d<=last||view!=='auto')return false;
+ const next={...base,rows,direct:true,checkedAt:new Date().toISOString()};
+ if(!valid(next))return false;
+ book.set(id,next);
+ return true;
+}
+function checkIfDue(){
+ if(document.hidden||view!=='auto'||screenMode!=='day'||!data||idx!==data.length-1||dragging||ticker||$('sync').disabled)return;
+ const t=marketClock();
+ if(!t.weekday||!t.ready||t.hhmm>'18:00'||data.at(-1).d>=t.due)return;
+ const elapsed=Date.now()-lastRefresh;
+ // Recheck after 14:20 even for windows left open before the scheduled refresh.
+ if((t.hhmm>='14:20'&&taipei(lastRefresh)<t.day+' 14:20')||elapsed>=600000)refresh(true);
+}
+setInterval(checkIfDue,60000);
+document.addEventListener('visibilitychange',checkIfDue);
+
+async function refresh(background=false){
  if($('sync').disabled)return;
- const token=revision;
+ const token=revision;lastRefresh=Date.now();
  $('sync').disabled=true;$('sync').textContent='讀取中…';
  let ok=false;
  try {
@@ -215,12 +299,23 @@ async function refresh(){
     if(!valid(s))continue;
     const prev=book.get(id);
     if(!prev||s.rows.at(-1).d>prev.rows.at(-1).d||
-       (s.rows.at(-1).d===prev.rows.at(-1).d&&Date.parse(s.checkedAt)>=Date.parse(prev.checkedAt)))book.set(id,s);
+       (s.rows.at(-1).d===prev.rows.at(-1).d&&(prev.direct||Date.parse(s.checkedAt)>=Date.parse(prev.checkedAt))))book.set(id,s);
     if(id===active)ok=true;
    }
   }
+  const clock=marketClock();
+  if(view==='auto'&&symbols.some(id=>book.has(id)&&book.get(id).rows.at(-1).d<clock.due)){
+   $('sync').textContent='核對證交所…';
+   await Promise.allSettled(symbols.map(async id=>{
+    if(await supplement(id,clock)&&id===active)ok=true;
+   }));
+  }
   offline=!ok;
-  if(view==='auto'&&(token===revision||!data||asset!==active||!$('prev').disabled&&idx===data.length-1))showSymbol(active);
+  if(background&&(view!=='auto'||screenMode!=='day'||!data||idx!==data.length-1||dragging||ticker||token!==revision))return;
+  if(view==='auto'&&(token===revision||!data||asset!==active||!$('prev').disabled&&idx===data.length-1)){
+   if(!background||!data||book.get(active)?.rows.at(-1)?.d!==data.at(-1).d)showSymbol(active);
+   else barStatus();
+  }
   else barStatus();
  }finally{
   $('sync').disabled=false;$('sync').textContent='重新讀取';
