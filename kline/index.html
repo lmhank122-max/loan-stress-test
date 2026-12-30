@@ -1,31 +1,36 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6vzEwggThcbdOf+/yDYgAQx81oo6sBKHVSCiHShSqrI='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 線每日對照室｜量價整合版</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ejtDjpVivFL3yTE3YP3H0e9sL6/cid53/PgHgeBMoQ0='; style-src 'unsafe-inline'; connect-src https://raw.githubusercontent.com/lmhank122-max/loan-stress-test/main/etf-monitor/market.json https://lmhank122-max.github.io/loan-stress-test/etf-monitor/market.json; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; img-src data:"><link rel="icon" href="data:,"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>K 線每日對照室｜量價整合版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#122d3c;font:15px/1.6 "Microsoft JhengHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#112f40;color:white}main,header>div{max-width:1350px;margin:auto;padding:18px 3%}.row,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:.06em}h2{font-size:19px}h3{font-size:16px}small,.sub{font-size:13px;color:#526c7c}header small{color:#a3d7d7}button,select,.file{font:inherit;font-weight:600;font-size:14px;background:white;border:1px solid #ccd8dd;padding:7px 12px;color:inherit;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover,.file:hover{border-color:#068780;background:#edf9f7;color:#0b5256}button:disabled{opacity:.4;cursor:default}.file{display:inline-block;color:#082f38;background:#87e3d5;border:none}header button{background:#234556;border-color:#496674}a{color:#086d79}article,details{background:#fff;border:1px solid #dae3e8;border-radius:13px;padding:18px;min-width:0}section,details,footer{margin:14px 0}.grid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(310px,1fr);gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair>div{min-width:0}#tags{background:#e5eeef;padding:10px 14px;border-radius:9px}.tag{display:inline-block;background:#dcf3ed;color:#06665f;font-size:13px;font-weight:700;border-radius:5px;padding:3px 9px}.warning{background:#ffefd9;color:#944a0a}#phase{font-size:24px;margin:6px 0}#reason{padding:12px;background:#edf6f5;border-radius:8px;color:#125352;margin:12px 0}.item{padding:10px 0;border-top:1px solid #e3ebef}.item b{font-size:15px}.item p{font-size:14px;color:#426071;margin-top:2px}.nums{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0 10px}.nums b{display:block;font-size:21px}.nums div+div{padding-left:13px;border-left:1px solid #dee7eb}svg{display:block;width:100%;font:12px system-ui;overflow:visible}input[type=range]{flex:1;min-width:80px}input{accent-color:#087c77}.key{color:#687c87;font-size:13px}.key label{cursor:pointer}.line{color:#1370c2}.band{color:#a9630e}.vwap{color:#7548bf}.up{color:#c53746}.down{color:#058275}#readout{min-height:24px}.active{background:#123e50;color:white}#guide{padding:12px 0}.pair h3{border-left:4px solid #0f8e87;padding-left:10px}.pair>div+div h3{border-color:#da8a35}.guide{background:#f4f7fa;border-radius:8px;padding:12px;margin-top:12px}summary{font-weight:bold;cursor:pointer}details p,details ul{margin:10px 0}table{border-collapse:collapse;font-size:14px;width:100%}td,th{padding:7px;text-align:left;border-bottom:1px solid #e1e8eb}footer{padding:0 3px 20px}#notice{color:#a34a15}button:focus-visible,label:focus-within{outline:3px solid #009e95}.file input{position:absolute;opacity:0;width:1px}
 @media(max-width:960px){.grid{grid-template-columns:1fr}.nums b{font-size:18px}}@media(max-width:630px){.pair{grid-template-columns:1fr}article,details{padding:12px}header>div,main{padding:12px 3%}.nums{grid-template-columns:1fr 1fr;gap:7px}.nums div:nth-child(odd){border:0;padding:0}.row{gap:7px}button,select{font-size:13px;padding:6px 8px}h1{font-size:20px}.key{font-size:12px}#phase{font-size:21px}input[type=range]{order:6;flex-basis:100%}} 
 body{font-size:1rem}.key,small,.sub,button,select,.file{font-size:.875rem}select{appearance:none;padding-right:28px;background-image:linear-gradient(45deg,transparent 50%,#25465b 50%),linear-gradient(135deg,#25465b 50%,transparent 50%);background-position:calc(100% - 15px) 52%,calc(100% - 10px) 52%;background-size:5px 5px;background-repeat:no-repeat}
 @media(max-width:500px){#choose{order:-1;width:100%}.key{font-size:13px}}
+[hidden]{display:none!important}#symbols{display:flex;gap:8px;flex-wrap:wrap;flex:1}#symbols button{padding:9px 13px;flex:auto;text-align:left;font-weight:500}#symbols strong{font-size:16px;font-family:system-ui}#symbols span{display:block;font-size:13px;color:#537080}#symbols button[aria-pressed=true]{background:#0a5962;border-color:#0a5962;color:white}#symbols button[aria-pressed=true] span{color:#ceefea}#sync{padding:10px 15px}#feedInfo{margin:13px 0}#sync{margin:7px 0}#health:not(:empty),#notice:not(:empty){background:#fff1d7;color:#88490b;padding:9px 13px;border-radius:8px;margin:8px 0;font-size:14px}#risk{font-size:14px;border-left:4px solid #7795a5;background:#f0f5f8;padding:9px 12px;margin:10px 0;border-radius:4px}#risk.hot{background:#ffeadf;color:#87320e;border-left-color:#cb531d}#risk.warm{background:#fff4da;color:#865209;border-left-color:#deb146}#risk b{font-size:16px}#risk .row{gap:3px}#risk span{font-size:13px}#risk>div+div{margin-top:4px}#tags{font-size:14px}#wait{padding:35px 12px;text-align:center;color:#496775}#source{font-size:14px}
+@media(max-width:740px){#symbols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;flex-basis:100%}#symbols button{padding:6px 4px;text-align:center;font-size:12px}#symbols strong{display:block;font-size:15px}#symbols span{font-size:12px}#feedInfo{flex:1;margin:6px 0;font-size:13px}#sync{padding:7px 10px}#health:not(:empty){margin-top:0}header small{font-size:13px}}
 </style>
-<header><div><div><h1>K 線每日對照室</h1><small>量價整合版　／　CSV 僅在本機處理，重新整理即清除</small></div><div class="row"><button id="reset">回到範例</button><label class="file">匯入日線 CSV<input type="file" multiple accept=".csv,.txt" id="files"></label></div></div></header>
+<header><div><div><h1>K 線每日對照室</h1><small>收盤後自動更新　／　匯入檔僅在本機處理</small></div><div class="row"><button id="reset">模擬練習</button><label class="file">匯入日線 CSV<input type="file" multiple accept=".csv,.txt" id="files"></label></div></div></header>
 <main>
+<div id="symbols" aria-label="選擇 ETF"></div><div class="row spread"><div id="feedInfo" class="sub" aria-live="polite">讀取公開日線中…</div><button id="sync">重新讀取</button></div><div id="health" role="status"></div><div role="alert" id="notice"></div><div id="workspace" hidden>
 <div id="tags" class="row spread"><div class="row"><span class="tag" id="source"></span><select aria-label="練習情境" id="scene"><option>假跌破後回穩</option><option>反彈後再破底</option><option>高檔爆量回落</option></select><strong id="stamp"></strong></div><a href="#help" id="helpLink">匯入說明與計算方式</a></div>
-<div role="alert" id="notice"></div>
 <section class="grid"><article><div class="row spread"><h2>價格與成交量</h2><div class="row key"><label class="line"><input type="checkbox" checked id="m60">60 日線</label><label><input type="checkbox" id="m20">20 日線</label><label class="band"><input type="checkbox" checked id="box">前 20 日區間</label><label class="vwap"><input type="checkbox" id="av">錨定 VWAP</label></div></div>
 <div class="nums" id="numbers"></div><div class="sub" id="readout"></div><div id="chart"></div>
 <div class="row spread key"><span><b class="up">■ 紅漲</b>　<b class="down">■ 綠跌</b>　依開收判色</span><span>點選 K 棒回放當日判讀</span></div>
 <div class="row" style="margin-top:12px"><button id="prev">前一日</button><input id="time" type="range" min="1" aria-label="回放至第幾筆"><button id="next">後一日</button><button id="end">最新一筆</button><small id="count"></small></div>
 </article>
-<article><div class="row spread"><h2>收盤判讀</h2><span id="trend" class="tag"></span></div><div aria-live="polite"><h2 id="phase"></h2><div id="reason"></div></div><div id="checks"></div></article></section>
+<article><div class="row spread"><h2>收盤判讀</h2><span id="trend" class="tag"></span></div><div aria-live="polite"><div id="risk"></div><h2 id="phase"></h2><div id="reason"></div></div><div id="checks"></div></article></section>
 <section><article><div class="row spread"><h2>形態對照　<small>42 種形態 · 84 組模擬</small></h2><div class="row"><button id="left" aria-label="上一種">上一種</button><select id="choose" aria-label="形態"></select><button id="right" aria-label="下一種">下一種</button></div></div>
-<div id="matches" class="row" style="margin:12px 0"></div><div class="sub">外觀比對只看近 40 根收盤，忽略成交量、影線與漲跌幅。相關係數 r 不是勝率。切換範例不會改動主圖。</div>
+<div id="matches" class="row" style="margin:12px 0"></div><div class="sub">切換日線時自動對照最相近的範例。外觀比對只看近 40 根收盤，忽略成交量、影線與漲跌幅。相關係數 r 不是勝率。切換範例不會改動主圖。</div>
 <div id="guide"></div><div class="pair"><div><h3 id="good"></h3><div id="goodplot"></div></div><div><h3 id="bad"></h3><div id="badplot"></div></div></div>
 <div class="sub">前 40 根完全相同，淺藍區為第 41 至 52 根的兩種後續。兩圖共用價格與成交量刻度，為重新繪製的教學情境。</div>
 <div id="tip" class="guide"></div></article></section>
-<details><summary>量價速查表　／　同樣放量，為什麼判斷不同？</summary>
+</div><details><summary>量價速查表　／　同樣放量，為什麼判斷不同？</summary>
 <table><thead><tr><th>價格位置</th><th>成交量</th><th>還要看什麼</th></tr></thead><tbody>
 <tr><td>上漲突破</td><td>放大</td><td>回落時能否守住原壓力？</td></tr><tr><td>緩漲</td><td>縮小</td><td>上方供給少或追價不足，注意前高。</td></tr><tr><td>高檔滯漲</td><td>放大</td><td>收在低位後，有沒有再跌破支撐？</td></tr><tr><td>突破後回測</td><td>縮小</td><td>守住原箱頂才支持突破。</td></tr><tr><td>長黑破底</td><td>放大</td><td>收低且未收復，續跌風險仍在。</td></tr><tr><td>緩跌</td><td>縮小</td><td>可能缺乏買盤，縮量本身無法確認底部。</td></tr><tr><td>低檔長下影</td><td>放大</td><td>收回箱底只代表當天拉回，記下最低價。</td></tr><tr><td>再測前低</td><td>縮小</td><td>低點未破後，留意是否收過反彈高點。</td></tr>
 </tbody></table><p>日 K 把一天壓成四個價格，無法分辨先到高點或低點。成交量也無法辨認誰在承接。看見大量成交卻不再下跌，只能提出支撐假設。</p></details>
-<details id="help"><summary>資料匯入、判讀順序與限制</summary>
-<p><b>1　準備同一商品的日線</b>　從<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所</a>下載 CSV，可一次選多月。建議至少 65 個交易日。支援 UTF-8、Big5、民國或西元日期，欄名為日期、開盤價、最高價、最低價、收盤價、成交股數，或 Date, Open, High, Low, Close, Volume。至少 2 筆。<button id="download">下載模擬 CSV</button></p>
+<details id="help"><summary>自動更新、資料匯入與判讀規則</summary>
+<p><b>自動日線</b>　開啟時預設顯示 00631L，按上方代號切換 0050 或 00685L。共用原網站的公開行情排程，台北時間週一至週五 14:20、16:20 預定檢查證交所資料，實際執行可能延後。按「重新讀取」只讀取已發布資料。以畫面上的行情日期為準，非盤中報價。</p>
+<p>資料來自證交所個股日成交資訊。保留最近 6 個月份，最早自 2026-07-07 起算，避開兩檔正 2 在 2026 年的分割與停牌。未還原除息。更新失敗時會優先保留可用資料；若標示缺漏，請先核對行情。公開日線與本機 CSV 分開，不讀取帳戶或交易紀錄。切換標的會離開回放或 CSV 模式。</p>
+<p><b>續跌警戒</b>　收盤跌破前 20 日低點、原止跌條件失效、連續 3 日收低或中期偏弱且連續 2 日收低，任一符合便提示。近 3 日漲跌幅以當日收盤與 3 個交易日前收盤比較。這些條件是收盤後的檢查規則，尚無避跌成效回測。短線判讀與中期趨勢可能不同。</p>
+<p><b>1　如需手動匯入，請準備同一商品的日線</b>　從<a href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener">證交所</a>下載 CSV，可一次選多月。建議至少 65 個交易日。支援 UTF-8、Big5、民國或西元日期，欄名為日期、開盤價、最高價、最低價、收盤價、成交股數，或 Date, Open, High, Low, Close, Volume。至少 2 筆。<button id="download">下載模擬 CSV</button></p>
 <p>匯入後取代本頁資料，重新整理即清除。請只使用公開行情，勿匯入對帳單、帳號或其他個資。若無代號欄或證交所標題，請自行確認同一商品、同一單位。先檢查分割、除權息與缺漏日。大幅跳空可能是資料口徑改變。日期只代表檔案內的交易日。</p>
 <p><b>2　先看中期趨勢</b>　收盤低於 60 日簡單均線且均線比 5 日前低，列為偏弱。兩者反向為偏強，其餘為混合。以近 5 日與前 5 日的最高、最低價比較短線結構。可先匯入 0050 觀察方向，再分開匯入 00631L 看波動。ETF 成交量只屬該商品。</p>
 <p><b>3　再看位置</b>　橘線採前 20 日最高與最低，不含當天。借用達爾瓦斯箱體的概念，改用每日移動的區間，沒有實作原版固定箱體。事件發生後另記當時邊界，避免把隔日移動的區間當成原防線。</p>
@@ -95,6 +100,94 @@ if(!watch&&!lost&&side)watch={side,start:i,line:side>0?lo:hi,ext:side>0?l:h,targ
 return {...r,hi,lo,rv,atr,loud,quiet,both,m20:ma(20),m60:ma(60),av:vol?pv/vol:null,w:watch?{...watch}:null,lost}
 })}
 let data,idx,sim=true,asset='',pick=32
+const names={'00631L':'元大台灣50正2','0050':'元大台灣50','00685L':'群益臺灣加權正2'};
+const symbols=['00631L','0050','00685L'];
+const feeds=['https://raw.githubusercontent.com/lmhank122-max/loan-stress-test/main/etf-monitor/market.json','https://lmhank122-max.github.io/loan-stress-test/etf-monitor/market.json'];
+const book = new Map();
+let view='auto',active='00631L',revision=0,offline=false;
+function taipei(t) {
+  return new Date(t+28800000).toISOString().slice(0,16).replace('T',' ');
+}
+function valid(series){
+ const a=series?.rows;
+ return Array.isArray(a)&&a.length>=2&&a.length<=1000&&Number.isFinite(Date.parse(series.checkedAt))&&a.every(({d,o,h,l,c,v},i)=>
+ typeof d==='string'&&/^20\d\d-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&
+ d<=taipei(Date.now()).slice(0,10)&&(!i||d>a[i-1].d)&&[o,h,l,c,v].every(Number.isFinite)&&l>0&&h>=Math.max(o,c)&&l<=Math.min(o,c)&&Number.isSafeInteger(v)&&v>0);
+}
+function barStatus(){
+ const s=book.get(active),latest=s?.rows.at(-1)?.d;
+ const now=taipei(Date.now()),day=now.slice(0,10),after=now.slice(-5)>='14:00';
+ const alerts=[];
+ if(offline)alerts.push('無法取得更新，目前顯示上次載入的日線。');
+ if(s?.incomplete||s?.failed?.length) alerts.push('部分資料未更新或有缺漏，判讀可能失真。');
+ if(s?.rows.length<65)alerts.push('未滿 65 日，暫無中期趨勢。');
+ if(latest&&latest<day&&(after||day>taipei(Date.parse(latest)+86400000).slice(0,10)))alerts.push('尚無今日收盤，可能休市或資料尚未更新。');
+ if(s?.rows.some((r,i,a)=>i&&Math.abs(r.c/a[i-1].c-1)>.22))alerts.push('出現大幅跳動，請核對分割或除權息。');
+ $('feedInfo').textContent=view==='auto'&&s?'證交所日線截至 '+latest+'　｜　排程檢查 '+taipei(Date.parse(s.checkedAt))+'（台北）':'選擇 ETF 可回到公開日線。';
+ $('health').textContent=view==='auto'?alerts.join(' '):'';
+ for(const b of $('symbols').children){
+   let id=b.dataset.id,ser=book.get(id);
+   b.setAttribute('aria-pressed',String(view==='auto'&&id===active));
+   b.querySelector('span').textContent=ser?ser.rows.length+' 日':'尚未載入';
+ }
+}
+function showSymbol(id){
+ revision++;view='auto';active=id;
+ const s=book.get(id);barStatus();
+ $('workspace').hidden=!s;
+ $('notice').textContent='';
+ if(s){setData(s.rows,id);return}
+ data=null;
+ $('notice').textContent='尚未取得 '+id+' 的完整日線。請按「重新讀取」、切換其他標的，或匯入 CSV。';
+}
+for(const id of symbols){
+ const b=document.createElement('button');b.dataset.id=id;
+ b.innerHTML='<strong>'+id+'</strong> '+names[id]+' <span></span>';
+ b.onclick=()=>showSymbol(id);$('symbols').append(b);
+}
+async function refresh(){
+ if($('sync').disabled)return;
+ const token=revision;
+ $('sync').disabled=true;$('sync').textContent='讀取中…';
+ let ok=false;
+ try {
+  const responses=await Promise.allSettled(feeds.map(async url=>{
+    const r=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(9000)});
+    if(!r.ok)throw Error('feed');
+    return (await r.json()).candles;
+  }));
+  for(const f of responses){
+   for(const id of symbols){
+    const s=f.value?.[id];
+    if(!valid(s))continue;
+    const prev=book.get(id);
+    if(!prev||s.rows.at(-1).d>prev.rows.at(-1).d||
+       (s.rows.at(-1).d===prev.rows.at(-1).d&&Date.parse(s.checkedAt)>=Date.parse(prev.checkedAt)))book.set(id,s);
+    if(id===active)ok=true;
+   }
+  }
+  offline=!ok;
+  if(view==='auto'&&(token===revision||!data||asset!==active||!$('prev').disabled&&idx===data.length-1))showSymbol(active);
+  else barStatus();
+ }finally{
+  $('sync').disabled=false;$('sync').textContent='重新讀取';
+ }
+}
+$('sync').onclick=()=>{view='auto';refresh()};
+function switchMode(mode){view=mode;revision++;$('workspace').hidden=false;barStatus()}
+function risk(a){
+ let i=a.length-1,r=a[i],ref=i>=3?a[i-3]:null;
+ let run=0;for(let j=i;j>0&&a[j].c<a[j-1].c;j--)run++;
+ let weak=r.m60!=null&&i>=64&&r.c<r.m60&&r.m60<a[i-5].m60;
+ let broken=r.lo!=null&&r.c<r.lo,failed=r.lost?.side===1;
+ let multi=run>=3, combo=run>=2&&weak;
+ let count=run?'連跌 '+run+' 日':'未連跌',change=ref?100*(r.c/ref.c-1):null;
+ const items=[broken?'收破前 20 日低點':'',failed?'原止跌條件失效':'',multi?'連續收低至少 3 日':'',combo?'中期偏弱且連跌至少 2 日':''].filter(Boolean);
+ let state=items.length?'續跌警戒':weak||run===2?'留意回落':i<64?'資料尚短':'未觸發警戒';
+ $('risk').className=items.length?'hot':weak||run===2?'warm':'';
+ $('risk').innerHTML='<div class="row spread"><b>'+state+'</b><span>'+count+'　近 3 日 '+(ref?(change>0?'+':'')+f(change)+'%':'—')+'</span></div><div>'+(items.join('、')||(weak?'收盤低於下彎的 60 日線。':run===2?'觀察有無繼續破低。':'只檢查已發生的走勢，無法預警突發跳空。'))+'</div>';
+}
+
 function corr(a,b){let x=avg(a),y=avg(b),xy=0,xx=0,yy=0;a.forEach((v,i)=>{let p=v-x,q=b[i]-y;xy+=p*q;xx+=p*p;yy+=q*q});return xx&&yy?Math.min(1,xy/Math.sqrt(xx*yy)):0}
 function analyze(a){
 let r=a.at(-1),i=a.length-1,{c,h,l,hi,lo,w,lost,rv,m60,atr,loud,quiet}=r,old=a.at(-6)?.m60
@@ -114,7 +207,7 @@ if(w.reversed&&!w.breakout){title='突破未延續';why+=' <br>已退回突破�
 if(u?l<w.ext:h>w.ext)why+='<br>盤中曾越過候選極值，收盤已回到防線內。'
 }
 $('phase').textContent=title;$('reason').innerHTML=why
-$('checks').innerHTML=[['趨勢',structure,'60 日線 '+f(m60)+'　'+(weak?'仍向下，反彈須保留戒心。':strong?'走升，仍要檢查支撐。':'比較 5 日前 '+f(old))],['箱體',loc,'下緣 '+f(lo)+'　／　上緣 '+f(hi)],['量能',rv==null?'缺資料':loud?'放量':quiet?'縮量':'一般','相對前 20 日均量 '+f(rv)+' 倍。'+(loud?'成交活躍，方向看收盤。':quiet?'量縮仍可能破底。':'')],['波動','ATR 14　'+f(atr),atr?'約為收盤的 '+f(100*atr/c)+'%。ATR 不判斷漲跌方向。':'至少需要 14 日。']].map(([n,t,b])=>'<div class="item"><div class="row spread"><small>'+n+'</small><b>'+t+'</b></div><p>'+b+'</p></div>').join('')
+$('checks').innerHTML=[['趨勢',structure,'60 日線 '+f(m60)+'　'+(weak?'仍向下，反彈須保留戒心。':strong?'走升，仍要檢查支撐。':'比較 5 日前 '+f(old))],['前 20 日區間',loc,'支撐參考 '+f(lo)+'　／　壓力參考 '+f(hi)],['量能',rv==null?'缺資料':loud?'放量':quiet?'縮量':'一般','相對前 20 日均量 '+f(rv)+' 倍。'+(loud?'成交活躍，方向看收盤。':quiet?'量縮仍可能破底。':'')],['波動','ATR 14　'+f(atr),atr?'約為收盤的 '+f(100*atr/c)+'%。ATR 不判斷漲跌方向。':'至少需要 14 日。']].map(([n,t,b])=>'<div class="item"><div class="row spread"><small>'+n+'</small><b>'+t+'</b></div><p>'+b+'</p></div>').join('')
 }
 function plot(id,rows,all=null){
 let el=$(id),W=Math.max(240,el.clientWidth),main=!all,H=main?335:226,R=W-55,B=H-81,vw=main?Math.min(rows.length,W<500?44:84):52,a=rows.slice(-vw),dx=(R-3)/vw,x=i=>4+dx*(i+.5),price=all||a
@@ -150,20 +243,21 @@ $('tip').textContent='判讀重點　'+key
 let [a,b]=samples[pick];plot('goodplot',a,a.concat(b));plot('badplot',b,a.concat(b))
 }
 function go(i){
-idx=Math.max(0,Math.min(data.length-1,i));let a=data.slice(0,idx+1),r=a.at(-1),p=a.at(-2),pct=p?100*(r.c/p.c-1):NaN
-$('source').textContent=sim?'模擬日線':'CSV · '+asset;$('scene').hidden=!sim;$('stamp').textContent=sim?'第 '+(idx+1)+' 根':r.d
+if(!data)return;idx=Math.max(0,Math.min(data.length-1,i));let a=data.slice(0,idx+1),r=a.at(-1),p=a.at(-2),pct=p?100*(r.c/p.c-1):NaN
+$('source').textContent=sim?'模擬日線':(view==='auto'?'日線 · ':'CSV · ')+asset;$('scene').hidden=!sim;$('stamp').textContent=sim?'第 '+(idx+1)+' 根':r.d+(idx<data.length-1?'　回放中':'')
 $('time').value=idx;$('prev').disabled=idx===0;$('next').disabled=$('end').disabled=idx===data.length-1;$('count').textContent=(idx+1)+' / '+data.length
 $('numbers').innerHTML=[['收盤',f(r.c)],['單日漲跌',p?(pct>0?'+':'')+f(pct)+'%':'—'],['20 日均價',f(r.m20)],['相對量',f(r.rv)+(r.rv?' 倍':'')]].map(([x,y],j)=>'<div><small>'+x+'</small><b class="'+(j===1&&pct?(pct>0?'up':'down'):'')+'">'+y+'</b></div>').join('')
-plot('chart',a);analyze(a)
+plot('chart',a);analyze(a);risk(a)
 let m=$('matches');m.textContent=idx<39?'外觀比對需要 40 筆資料':'相近範例'
 if(idx>=39){
 let res=samples.map(([b],i)=>[i,corr(a.slice(-40).map(t=>t.c),b.slice(0,40).map(t=>t.c))]).filter(z=>z[1]>0).sort((x,y)=>y[1]-x[1]).slice(0,3)
+if(!sim&&res.length)pick=res[0][0]
 if(!res.length)m.textContent='沒有可用的正相關範例'
 for(let [j,z] of res){let b=document.createElement('button');b.textContent=lib[j][0]+'　r '+f(z);b.onclick=()=>{pick=j;gallery()};m.append(b)}
 }gallery()
 }
 function setData(a,label='',pos=a.length-1){data=calc(a);asset=label;sim=!label;$('time').max=data.length-1;$('time').min=0;$('notice').textContent='';go(pos)}
-function reset(){let k=$('scene').selectedIndex;pick=k===2?33:32;setData(demo(k),'',83)}
+function reset(){switchMode('demo');let k=$('scene').selectedIndex;pick=k===2?33:32;setData(demo(k),'',83)}
 $('scene').onchange=$('reset').onclick=reset
 $('prev').onclick=()=>go(idx-1);$('next').onclick=()=>go(idx+1);$('end').onclick=()=>go(data.length-1);$('time').oninput=e=>go(+e.target.value)
 for(let k of ['av','box','m20','m60'])$(k).onchange=()=>go(idx)
@@ -213,10 +307,10 @@ for(let row of r.a){if(rows.has(row.d)&&JSON.stringify(row)!==JSON.stringify(row
 }
 let a=[...rows.values()].sort((a,b)=>a.d.localeCompare(b.d))
 if(a.length<2)throw Error('至少需要 2 筆。')
-setData(a,[...ids][0]||'自訂日線')
+switchMode('csv');setData(a,[...ids][0]||'自訂日線')
 $('notice').textContent=[unknown?'有檔案缺少代號，請確認是同一商品。':'',a.some((r,i)=>i&&Math.abs(r.c/a[i-1].c-1)>.22)?'有大幅價格跳動，請先檢查分割或除權息。':'',a.length<65?'滿 65 日才可評估中期趨勢。':''].join(' ')
 }catch(err){$('notice').textContent='匯入失敗，保留原畫面。'+err.message}
 }
 $('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Date,Open,High,Low,Close,Volume\n'+demo($('scene').selectedIndex).map(r=>Object.values(r).join(',')).join('\n')],{type:'text/csv'}));a.download='practice.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-reset()
+refresh()
 </script></html>
